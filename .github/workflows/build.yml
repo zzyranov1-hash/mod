@@ -1,4 +1,3 @@
-yaml
 name: Build mod jar
 
 on:
@@ -25,14 +24,30 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Find Gradle project
+        id: locate
+        run: |
+          if [ -f build.gradle ]; then
+            echo "dir=." >> "$GITHUB_OUTPUT"
+            echo "jar=build/libs/citymod-1.0.0.jar" >> "$GITHUB_OUTPUT"
+          elif [ -f citymod/build.gradle ]; then
+            echo "dir=citymod" >> "$GITHUB_OUTPUT"
+            echo "jar=citymod/build/libs/citymod-1.0.0.jar" >> "$GITHUB_OUTPUT"
+          else
+            echo "build.gradle not found. Repository contents:"
+            ls -la
+            exit 1
+          fi
+
       - name: Build with Gradle
+        working-directory: ${{ steps.locate.outputs.dir }}
         run: gradle build
 
       - name: Upload jar as artifact
         uses: actions/upload-artifact@v4
         with:
           name: citymod-jar
-          path: build/libs/citymod-1.0.0.jar
+          path: ${{ steps.locate.outputs.jar }}
 
       - name: Attach jar to release
         uses: softprops/action-gh-release@v2
@@ -40,4 +55,4 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: CityMod build ${{ github.run_number }}
           body: "Автоматическая сборка мода citymod (Minecraft 1.21.1, Fabric)."
-          files: build/libs/citymod-1.0.0.jar
+          files: ${{ steps.locate.outputs.jar }}
