@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "id": "citymod",
+  "version": "${version}",
+  "name": "Slidy City",
+  "description": "При первом запуске нового мира строит город: дороги и тротуары, центральную площадь с фонтаном, районы бизнес-, среднего и эконом-класса, квартиры с мебелью и кодовыми замками.",
+  "authors": [
+    "Slidy AI"
+  ],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "ru.slidy.citymod.CityMod"
+    ],
+    "client": [
+      "ru.slidy.citymod.client.ClientCityMod"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

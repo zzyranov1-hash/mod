@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "citymod:block/code_lock"
+    }
+  }
+}
